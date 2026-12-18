@@ -836,8 +836,10 @@ mod tests {
 
     #[tokio::test]
     async fn validator_drop_closes_channel_without_panic() {
+        let judge = spawn_echo_judge().await;
         let config = Config {
             types: vec![Protocol::Socks5],
+            https_judge_urls: vec![judge],
             ..Config::default()
         };
         let validator = ProxyValidator::validate(futures_util::stream::empty(), config)
@@ -893,8 +895,10 @@ mod tests {
 
     #[tokio::test]
     async fn failure_report_is_absent_when_disabled() {
+        let judge = spawn_echo_judge().await;
         let config = Config {
             types: vec![Protocol::Socks5],
+            https_judge_urls: vec![judge],
             ..Config::default()
         };
         let mut validator = ProxyValidator::validate(futures_util::stream::empty(), config)
