@@ -64,8 +64,17 @@ Validate proxies from the providers, a file, or stdin (`-` reads stdin). Plain `
 
 ```bash
 flx find -l 5
-flx find -f proxies.txt
-cat list.txt | flx find -f -
+flx find --file proxies.txt
+cat list.txt | flx find --file -
+```
+
+### Validate the proxy-list feed
+
+[`mzyui/proxy-list`](https://github.com/mzyui/proxy-list) publishes 560k+ unchecked HTTP/SOCKS4/SOCKS5 proxies refreshed every 3 hours. flx already includes its three lists in the `github-raw` fallback provider; to check that feed directly, pipe one protocol file in:
+
+```bash
+curl -s https://raw.githubusercontent.com/mzyui/proxy-list/main/socks5.txt \
+  | flx find SOCKS5 --file - -l 20
 ```
 
 ### Protocol types
@@ -122,7 +131,7 @@ flx find -c US,DE --exclude-country RU,CN -l 5
 
 ### Providers and cache
 
-12 primary providers (`proxyscrape`, `openproxylist`, `geonode`, `free-proxy-list`, `freeproxy-world`, `proxylist-org`, `my-proxy`, `proxynova`, `hproxy`, `proxydb`, `hidemy.name`, `spys.one`) plus 2 fallbacks (`github-raw`, `stormsia`) used when primaries come up short.
+12 primary providers (`proxyscrape`, `openproxylist`, `geonode`, `free-proxy-list`, `freeproxy-world`, `proxylist-org`, `my-proxy`, `proxynova`, `hproxy`, `proxydb`, `hidemy.name`, `spys.one`) plus 2 fallbacks (`github-raw`, `stormsia`) used when primaries come up short. `github-raw` mirrors 48 plaintext lists, including [`mzyui/proxy-list`](https://github.com/mzyui/proxy-list).
 
 ```bash
 flx find --list-providers

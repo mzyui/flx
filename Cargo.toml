@@ -1,11 +1,14 @@
 [package]
 name = "flx"
-version = "0.3.1"
+version = "0.3.2"
 edition = "2021"
 license = "MIT"
-description = "Fast proxy scraper & validator."
+description = "Fast proxy scraper & validator for HTTP, HTTPS, SOCKS4 and SOCKS5 proxies."
 repository = "https://github.com/mzyui/flx"
+documentation = "https://mzyui.github.io/flx/"
 readme = "README.md"
+keywords = ["proxy", "proxy-checker", "socks5", "scraper", "validator"]
+categories = ["command-line-utilities", "network-programming"]
 
 [profile.dev]
 opt-level = 0

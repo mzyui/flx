@@ -22,7 +22,21 @@ struct SourceSpec {
 /// Scrapes GitHub-hosted proxy list mirrors and community feeds.
 pub struct GithubRepoProvider;
 
-static SOURCES: [SourceSpec; 45] = [
+static SOURCES: [SourceSpec; 48] = [
+    // mzyui/proxy-list: the companion list aggregated from 11 sources and
+    // refreshed every 3 hours (560k+ proxies across the three files).
+    SourceSpec {
+        url: "https://raw.githubusercontent.com/mzyui/proxy-list/main/http.txt",
+        kind: SourceKind::Http,
+    },
+    SourceSpec {
+        url: "https://raw.githubusercontent.com/mzyui/proxy-list/main/socks4.txt",
+        kind: SourceKind::Typed(Protocol::Socks4),
+    },
+    SourceSpec {
+        url: "https://raw.githubusercontent.com/mzyui/proxy-list/main/socks5.txt",
+        kind: SourceKind::Typed(Protocol::Socks5),
+    },
     SourceSpec {
         url: "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",
         kind: SourceKind::Http,
@@ -246,7 +260,10 @@ mod tests {
         let sources = provider.sources();
 
         assert_eq!(provider.tier(), ProviderTier::Fallback);
-        assert_eq!(sources.len(), 45);
+        assert_eq!(sources.len(), 48);
+        assert!(sources
+            .iter()
+            .any(|source| source.url.to_string().contains("mzyui/proxy-list")));
         assert!(sources
             .iter()
             .all(|source| source.mode == ScrapeMode::Plaintext));
